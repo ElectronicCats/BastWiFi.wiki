@@ -1,23 +1,32 @@
 CircuitPython
 
 
-`import ipaddress`
-`import wifi`
-`import socketpool`
-`import time`
-`import adafruit_requests`
+``
+import ipaddress
 
-`socket.set_interface(esp)`
-`requests.set_socket(socket)`
+import wifi
 
-`TEXT_URL = "http://wifitest.adafruit.com/testwifi/index.html"`
+import socketpool
 
-`print('Hello World BastWiFi!')`
+import time
 
-`for network in wifi.radio.start_scanning_networks():`
+import adafruit_requests
 
-  `print(network, network.ssid, network.channel)`
+socket.set_interface(esp)
 
-`wifi.radio.stop_scanning_networks()`
-`if wifi.radio.connect("ssid", "pass"):`
-    `print('Error Connected red!')`
+requests.set_socket(socket)
+
+TEXT_URL = "http://wifitest.adafruit.com/testwifi/index.html"
+
+print('Hello World BastWiFi!')
+
+for network in wifi.radio.start_scanning_networks():
+
+  print(network, network.ssid, network.channel)
+
+wifi.radio.stop_scanning_networks()
+
+if wifi.radio.connect("ssid", "pass"):
+
+    print('Error Connected red!')
+``
